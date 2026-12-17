@@ -9,13 +9,21 @@ export default function SiteHeader() {
           <Store className="size-6 text-primary" aria-hidden="true" />
           Marketplace
         </Link>
-        <Link
-          href="/listings/new"
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          <Plus className="size-4" aria-hidden="true" />
-          Sell something
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            href="/sell"
+            className="hidden h-10 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:inline-flex"
+          >
+            Get paid
+          </Link>
+          <Link
+            href="/listings/new"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <Plus className="size-4" aria-hidden="true" />
+            Sell something
+          </Link>
+        </div>
       </div>
     </header>
   );

@@ -1,4 +1,4 @@
-﻿import { createClient } from "@supabase/supabase-js";
+import { createClient } from "@supabase/supabase-js";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -12,7 +12,7 @@ export const supabase = createClient(url, anonKey, { auth: { persistSession: fal
 export const BUCKET = "listing-images";
 
 // seller_email is deliberately left out: the public role cannot read it.
-export const LISTING_COLUMNS = "id, title, description, price, category, image_path, created_at";
+export const LISTING_COLUMNS = "id, title, description, price, category, image_path, created_at, sold_at";
 
 export type Listing = {
   id: string;
@@ -22,6 +22,7 @@ export type Listing = {
   category: string;
   image_path: string;
   created_at: string;
+  sold_at: string | null;
 };
 
 export function imageUrl(path: string) {
