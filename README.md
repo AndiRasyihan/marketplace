@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# Marketplace
 
-## Getting Started
+A small Facebook-style marketplace built with React, Next.js and Supabase. Anyone can list an item with a photo, browse listings by category, search by keyword, open a listing, and message the seller. No account is needed.
 
-First, run the development server:
+Live site: https://marketplace-andirasyihan.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Stack
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Next.js 16 (App Router, Cache Components), React 19, TypeScript
+- Tailwind CSS, shadcn/ui and Lucide icons
+- Supabase: Postgres for listings and messages, Storage for photos
+- Deployed on Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Create a listing with a photo, title, description, price, email and category. Photos go to a public Supabase Storage bucket that only accepts images up to 5 MB.
+- Browse every listing in a grid, filter with category tabs, and search titles and descriptions.
+- Each listing has its own page with the photo and full details.
+- Message Seller stores the buyer's email and message in the `messages` table.
 
-## Learn More
+## Privacy
 
-To learn more about Next.js, take a look at the following resources:
+The seller's email is never sent to the browser. Row Level Security plus column grants let the public role read every listing column except `seller_email`, and buyers can add messages but cannot read anyone's messages. The full setup is in `supabase/schema.sql`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Run locally
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Create a Supabase project and run `supabase/schema.sql` in the SQL editor.
+2. Create `.env.local`:
 
-## Deploy on Vercel
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=your-project-url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. Install and start:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+Sample listing photos are from Unsplash via Picsum.
