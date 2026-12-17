@@ -1,8 +1,10 @@
-﻿# Marketplace
+# Marketplace
 
 A small Facebook-style marketplace built with React, Next.js and Supabase. Anyone can list an item with a photo, browse listings by category, search by keyword, open a listing, and message the seller. No account is needed.
 
 Live site: https://marketplace-andirasyihan.vercel.app/
+
+![Marketplace home page](docs/home.png)
 
 ## Stack
 
